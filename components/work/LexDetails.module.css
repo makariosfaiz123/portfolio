@@ -1,0 +1,87 @@
+.details {
+  display: grid;
+  gap: clamp(72px, 9vw, 128px);
+}
+
+.details section {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px;
+}
+
+.steps {
+  display: grid;
+  gap: 26px;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  max-width: 52ch;
+  padding-left: 56px;
+  font-size: var(--lead);
+  line-height: 1.5;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+/* A line between one step and the next, because the order matters. */
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 17.5px;
+  top: 40px;
+  bottom: -18px;
+  width: 1px;
+  background: var(--line);
+}
+
+.layers > div {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr);
+  gap: 4px 24px;
+  padding-block: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.layers > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.layers dt {
+  font-size: var(--lead);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.layers dd {
+  max-width: 44ch;
+}
+
+@media (max-width: 860px) {
+  .details section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .layers > div {
+    grid-template-columns: 1fr;
+  }
+}

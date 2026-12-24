@@ -1,0 +1,46 @@
+.about {
+  padding-top: clamp(120px, 17vw, 240px);
+}
+
+.statement {
+  max-width: 19em;
+  font-family: var(--display);
+  font-size: clamp(29px, 4.5vw, 70px);
+  font-weight: 600;
+  font-stretch: 125%;
+  line-height: 1.14;
+  letter-spacing: -0.045em;
+}
+
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 48px;
+  align-items: end;
+  margin-top: clamp(56px, 8vw, 112px);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 14em));
+  gap: 28px 56px;
+}
+
+.facts dd {
+  margin-top: 2px;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+@media (max-width: 1000px) {
+  .lower {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .facts {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

@@ -1,0 +1,37 @@
+.clip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.clip video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.clip button {
+  position: absolute;
+  right: 14px;
+  top: calc(50% - 22px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(20 16 34 / 0.62);
+  color: #fff;
+  cursor: pointer;
+}
+
+.clip button:hover {
+  background: rgb(20 16 34 / 0.85);
+}
+
+.clip svg {
+  width: 22px;
+  height: 22px;
+}

@@ -1,0 +1,178 @@
+.hero {
+  --h: max(100svh, 560px);
+  /* The last value keeps the M inside the window on squarer screens. */
+  --size: clamp(38px, min(8.1vw, 14.4vh, 9.9vw - var(--h) * 0.0254 - 4px), 168px);
+  --eye: calc(var(--h) * 0.245 - var(--size) * 0.12);
+  position: relative;
+  height: var(--h);
+  overflow: hidden;
+}
+
+/* Only without the drawn ground, which has its own studio light behind the portrait. */
+:global(html:not([data-ground="on"])) .hero {
+  background: radial-gradient(ellipse at 50% 38%, #fff 0%, #f1f1f5 48%, #d6d6e0 100%);
+}
+
+:global(html[data-theme="dark"]:not([data-ground="on"])) .hero {
+  background: radial-gradient(ellipse at 50% 38%, #54419a 0%, #2a2149 48%, #130f24 100%);
+}
+
+.name {
+  font-size: var(--size);
+  font-weight: 750;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+.first,
+.last {
+  position: absolute;
+  top: var(--eye);
+  white-space: nowrap;
+}
+
+.first::after,
+.last::after {
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0 -0.1em -0.2em 0;
+  background: linear-gradient(178deg, #8c84ad 14%, #4b426d 36%, #120e20 47%, #cfc8e6 51.5%, #6d6493 64%, #1d1730 86%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-mask-image: radial-gradient(circle var(--pr, 0px) at var(--px, 0) var(--py, 0), #000 72%, transparent);
+  mask-image: radial-gradient(circle var(--pr, 0px) at var(--px, 0) var(--py, 0), #000 72%, transparent);
+}
+
+:global(html[data-theme="dark"]) .first::after,
+:global(html[data-theme="dark"]) .last::after {
+  background-image: linear-gradient(178deg, #fdfcff 14%, #aba4c6 34%, #514a72 47%, #e9e5f8 52%, #9a92bb 66%, #37304f 84%);
+}
+
+.first {
+  right: calc(50% + var(--h) * 0.128);
+}
+
+.last {
+  left: calc(50% + var(--h) * 0.245);
+}
+
+.role {
+  position: absolute;
+  left: calc(50% + var(--h) * 0.251);
+  top: calc(var(--eye) + var(--size) + 10px);
+  font-size: clamp(14px, 1.25vw, 20px);
+  color: var(--soft);
+}
+
+.who {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: calc(var(--h) * 0.86);
+  aspect-ratio: 1000/914;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+}
+
+.who img,
+.who canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.who canvas,
+.who[data-live] img {
+  visibility: hidden;
+}
+
+.who[data-live] canvas {
+  visibility: visible;
+}
+
+.pitch,
+.actions {
+  position: absolute;
+  bottom: clamp(24px, 5vh, 48px);
+}
+
+.pitch {
+  left: var(--gutter);
+  width: min(250px, calc(50% - var(--h) * 0.45 - var(--gutter)));
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.actions {
+  right: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Between a wide screen and a phone the shoulders reach the corners, so the words step up beside the role. */
+@media (max-width: 1180px) and (min-aspect-ratio: 1/1) {
+  .pitch {
+    display: none;
+  }
+
+  .actions {
+    bottom: auto;
+    left: calc(50% + var(--h) * 0.251);
+    right: auto;
+    top: calc(var(--eye) + var(--size) + 48px);
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .first,
+  .last {
+    font-size: 17vw;
+  }
+
+  .first {
+    top: calc(var(--h) * 0.11);
+    right: auto;
+    left: 5vw;
+  }
+
+  .last {
+    top: calc(var(--h) * 0.11 + 16vw);
+    left: 5vw;
+  }
+
+  .role {
+    left: 5.6vw;
+    top: calc(var(--h) * 0.11 + 34vw);
+    font-size: 18px;
+  }
+
+  .who {
+    height: auto;
+    width: min(128vw, var(--h) * 0.72);
+  }
+
+  .pitch {
+    display: none;
+  }
+
+  /* On the shirt, near the thumb. Higher up, the hair reaches them as soon as the browser's own bars make the window shorter. */
+  .actions {
+    --fg: #f4f2fb;
+    --bg: #17131f;
+    --line: rgb(255 255 255 / 0.5);
+    left: 0;
+    right: 0;
+    bottom: max(28px, env(safe-area-inset-bottom));
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .actions a:last-child {
+    background-color: rgb(23 19 31 / 0.62);
+    color: var(--fg);
+  }
+}

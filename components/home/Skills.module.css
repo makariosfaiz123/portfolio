@@ -1,0 +1,309 @@
+.skills {
+  padding-block: clamp(40px, 6vw, 90px) clamp(60px, 9vw, 140px);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 80px);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: min(82vh, 760px);
+}
+
+.group h3 {
+  font-size: clamp(32px, 3.4vw, 52px);
+}
+
+.line {
+  margin-top: 12px;
+  font-size: var(--lead);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.tools li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--panel) 78%, transparent);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.also {
+  max-width: 46ch;
+  margin-top: 20px;
+}
+
+.seen {
+  margin-top: 14px;
+}
+
+.split > [data-stage] {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  height: 100vh;
+  height: 100lvh;
+}
+
+/* One web app, drawn as sheets. Each state below only says how far apart they are and which one is up. */
+.scene {
+  --gap: 170px;
+  --tilt: 56deg;
+  --turn: -38deg;
+  --drop: 0px;
+  position: relative;
+  width: min(100%, 520px);
+  aspect-ratio: 16/10;
+  transform: translateY(var(--drop)) rotateX(var(--tilt)) rotateZ(var(--turn));
+  transform-style: preserve-3d;
+  transition: transform 1s var(--out);
+}
+
+.sheet {
+  --z: 0px;
+  --lift: 0px;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow:
+    -1px 1px 0 #6b5aa8,
+    -2px 2px 0 #5a4a94,
+    -3px 3px 0 #4a3c80,
+    -4px 4px 0 #3b2f6b,
+    -5px 5px 0 #2e2456,
+    -30px 40px 60px rgb(0 0 0 / 0.5);
+  transform: translate3d(0, 0, var(--z)) translate(var(--lift), calc(var(--lift) * -0.35));
+  transition:
+    transform 1s var(--out),
+    filter 0.6s;
+}
+
+.data {
+  --z: calc(var(--gap) * -1);
+}
+
+.page {
+  --z: var(--gap);
+}
+
+.page img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+}
+
+.tab {
+  padding: 16px 22px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.api {
+  background: #221a40;
+}
+
+.api ul {
+  margin: 12px 22px 0;
+}
+
+.api li {
+  padding: 7px 0;
+  overflow: hidden;
+  border-top: 1px solid #40356a;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.api b {
+  display: inline-block;
+  width: 3.4em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.data {
+  background: #17112c;
+}
+
+.data ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 16px 22px 0;
+}
+
+/* A table: a coloured head and three rows. */
+.data li {
+  min-height: 92px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background:
+    linear-gradient(#5b41b8, #5b41b8) 0 0 / 100% 32px no-repeat,
+    repeating-linear-gradient(#2b2250 0 19px, #3a2f68 19px 20px) 0 32px / 100% 100% no-repeat;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+[data-at="closed"] .scene,
+[data-at="all"] .scene {
+  --gap: 12px;
+}
+
+[data-at="closed"] .scene {
+  --tilt: 16deg;
+  --turn: -7deg;
+}
+
+[data-at="all"] .scene {
+  --tilt: 34deg;
+  --turn: -20deg;
+}
+
+[data-at="page"] .scene {
+  --drop: 40px;
+}
+
+[data-at="data"] .scene {
+  --drop: 0px;
+}
+
+[data-at="page"] .page,
+[data-at="api"] .api,
+[data-at="data"] .data {
+  --lift: 46px;
+}
+
+/* Whatever lies on top of the sheet being talked about gets out of the way. */
+[data-at="api"] .page,
+[data-at="data"] .api {
+  --z: 250px;
+}
+
+[data-at="data"] .page {
+  --z: 330px;
+}
+
+[data-at="api"] .scene {
+  --drop: 60px;
+}
+
+[data-at="api"] .sheet:not(.api),
+[data-at="data"] .sheet:not(.data) {
+  filter: brightness(0.62) saturate(0.8);
+}
+
+[data-at="page"] .sheet:not(.page) {
+  filter: brightness(0.7);
+}
+
+@media (max-width: 1100px) {
+  .scene {
+    --gap: 130px;
+    width: min(100%, 420px);
+  }
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .split > [data-stage] {
+    position: static;
+    grid-row: 1;
+    height: auto;
+    padding-block: 150px 130px;
+  }
+
+  .scene,
+  [data-at] .scene {
+    --gap: 96px;
+    --drop: 0px;
+    width: min(78%, 420px);
+  }
+
+  [data-at="closed"] .scene {
+    --gap: 10px;
+  }
+
+  [data-at] .sheet.sheet {
+    --lift: 0px;
+    filter: none;
+  }
+
+  .api li {
+    padding: 3px 0;
+    font-size: 11px;
+  }
+
+  .data ul {
+    gap: 7px;
+    margin: 8px 12px 0;
+  }
+
+  .data li {
+    min-height: 58px;
+    padding: 6px;
+    font-size: 9px;
+    background-size:
+      100% 24px,
+      100% 100%;
+    background-position:
+      0 0,
+      0 24px;
+  }
+
+  .tab {
+    padding: 8px 12px 0;
+    font-size: 13px;
+  }
+
+  .api ul {
+    margin: 4px 12px 0;
+  }
+
+  .group {
+    min-height: 0;
+    padding-block: 34px;
+  }
+
+  .group + .group {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .sheet {
+    transition: none;
+  }
+}
