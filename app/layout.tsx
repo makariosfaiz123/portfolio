@@ -48,9 +48,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#e9e7f1" };
 
 // Runs before the first paint. The theme is light until the visitor picks dark. The loader plays once per visit, on the home page only,
-// and never for people who prefer less motion or who follow a link to a section.
+// and never for people who follow a link to a section. On a computer, asking for less motion turns it off. Phones ask for that by
+// themselves when they save battery, so there it plays anyway.
 // data-motion lets the WORK turn take its full height in CSS, so nothing moves when React starts.
-const introGate = `try{var d=document.documentElement;try{if(localStorage.getItem("mf-theme")==="dark")d.dataset.theme="dark"}catch(e){}var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!calm)d.dataset.motion="full";if(location.pathname==="/"&&!location.hash&&!sessionStorage.getItem("mf-intro")&&!calm){d.dataset.intro="play";setTimeout(function(){if(!window.mfIntro)delete d.dataset.intro},7000)}}catch(e){}`;
+const introGate = `try{var d=document.documentElement;try{if(localStorage.getItem("mf-theme")==="dark")d.dataset.theme="dark"}catch(e){}var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!calm)d.dataset.motion="full";if(location.pathname==="/"&&!location.hash&&!sessionStorage.getItem("mf-intro")&&(!calm||matchMedia("(pointer: coarse)").matches)){d.dataset.intro="play";setTimeout(function(){if(!window.mfIntro)delete d.dataset.intro},7000)}}catch(e){}`;
 
 export default function RootLayout({
   children,

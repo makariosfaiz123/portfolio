@@ -244,7 +244,12 @@ function reach(halfH: number, aspect: number) {
   return [x + 0.6, y + 0.6] as const;
 }
 
-export type Scene = { draw(t: number): void; dispose(): void };
+export type Scene = {
+  draw(t: number): void;
+  /** Half the resolution from now on, for phones that cannot keep up. */
+  ease(): void;
+  dispose(): void;
+};
 
 export function createScene(canvas: HTMLCanvasElement, sky: readonly number[] = [0.955, 0.953, 0.968]): Scene | null {
   const gl = canvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "high-performance" });
@@ -285,10 +290,11 @@ export function createScene(canvas: HTMLCanvasElement, sky: readonly number[] = 
   let halfH = 5;
   let aspect = 1;
   let built = "";
+  let scale = 1;
   const fit = () => {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
-    const dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.8e6 / (w * h)));
+    const dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.8e6 / (w * h))) * scale;
     const W = Math.round(w * dpr);
     const Hh = Math.round(h * dpr);
     if (built === W + "x" + Hh) return;
@@ -351,6 +357,9 @@ export function createScene(canvas: HTMLCanvasElement, sky: readonly number[] = 
       gl.uniform1f(u.sweep, -24 + 60 * smooth(span(t, 1.75, 1.5)));
       gl.uniform1f(u.fade, smooth(span(t, 0, 0.45)));
       run(u, times(lens(halfH, aspect, DIST, 20, 70), look(eye, [0, 0, 0.3])), t);
+    },
+    ease() {
+      scale = 0.5;
     },
     dispose() {
       arrays.forEach((a) => gl.deleteVertexArray(a));

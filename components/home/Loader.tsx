@@ -33,6 +33,9 @@ export function Loader() {
     let frames = 0;
     let touched = 0;
     let speed = 1;
+    let eased = false;
+    let wall = true;
+    const touch = matchMedia("(pointer: coarse)").matches;
 
     const finish = () => {
       cancelAnimationFrame(raf);
@@ -56,12 +59,26 @@ export function Loader() {
       const dt = last ? (now - last) / 1000 : 0;
       last = now;
       // A device that cannot keep up gets the page, not a slide show.
-      if (++frames > 4 && dt < 1) slow += dt > 0.09 ? 1 : dt > 0.05 ? 0.4 : -0.25;
-      if ((slow = Math.max(0, slow)) > 7) return finish();
-      t += Math.min(dt, 1 / 20) * speed;
+      if (wall && ++frames > 4 && dt < 1) slow += dt > 0.09 ? 1 : dt > 0.05 ? 0.4 : -0.25;
+      if ((slow = Math.max(0, slow)) > 7) {
+        if (!touch) return finish();
+        // A phone first gets a lighter wall. If that is still too much, the wall fades once the letters stand, and the portrait goes on without it.
+        if (!eased) {
+          eased = true;
+          slow = 0;
+          frames = 0;
+          scene!.ease();
+        } else if (ready && t >= 2.5) {
+          wall = false;
+          slow = 0;
+          t = Math.max(t, OPEN);
+          canvas.current!.dataset.off = "true";
+        }
+      }
+      t += Math.min(dt, touch ? 1 / 8 : 1 / 20) * speed;
       if (!ready) t = Math.min(t, OPEN - 0.1);
       if (t >= END) return finish();
-      scene!.draw(t);
+      if (wall) scene!.draw(t);
       stage.set(t);
       if (t >= OPEN && html.dataset.intro === "play") {
         // Give the page its scrollbar back while the wall still hides the small shift.
