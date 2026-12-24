@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Ground } from "@/components/Ground";
 import { Header } from "@/components/Header";
 import { site, siteUrl } from "@/lib/site";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const din = localFont({
@@ -29,9 +30,18 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: { default: "Makarios Faiz, full stack developer", template: "%s | Makarios Faiz" },
+  title: {
+    default: "Makarios Faiz, full stack developer",
+    template: "%s | Makarios Faiz",
+  },
   description,
-  openGraph: { type: "website", siteName: site.name, title: "Makarios Faiz, full stack developer", description, url: "/" },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: "Makarios Faiz, full stack developer",
+    description,
+    url: "/",
+  },
   twitter: { card: "summary_large_image" },
 };
 
@@ -42,9 +52,18 @@ export const viewport: Viewport = { themeColor: "#e9e7f1" };
 // data-motion lets the WORK turn take its full height in CSS, so nothing moves when React starts.
 const introGate = `try{var d=document.documentElement;try{if(localStorage.getItem("mf-theme")==="dark")d.dataset.theme="dark"}catch(e){}var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!calm)d.dataset.motion="full";if(location.pathname==="/"&&!location.hash&&!sessionStorage.getItem("mf-intro")&&!calm){d.dataset.intro="play";setTimeout(function(){if(!window.mfIntro)delete d.dataset.intro},7000)}}catch(e){}`;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en" className={`${din.variable} ${hubot.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${din.variable} ${hubot.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: introGate }} />
       </head>
@@ -55,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Ground />
         <Header />
         {children}
+        <Analytics />
       </body>
     </html>
   );
