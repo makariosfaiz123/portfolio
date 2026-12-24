@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import { Ground } from "@/components/Ground";
 import { Header } from "@/components/Header";
 import { site, siteUrl } from "@/lib/site";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Ground />
         <Header />
         {children}
+        <Analytics />
       </body>
     </html>
   );
