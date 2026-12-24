@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { useEffect, useRef } from "react";
 import { clamp, out4, smooth, span } from "@/lib/gl";
 import { site } from "@/lib/site";
-import { stage } from "@/lib/stage";
+import { END, OPEN, stage } from "@/lib/stage";
 import { createPortrait, type Portrait } from "./portrait";
 import s from "./Hero.module.css";
 
@@ -32,7 +32,7 @@ export function Hero() {
       parts.who.style.transform = zoom > 1 ? `translateX(-50%) scale(${zoom.toFixed(4)})` : "";
       const show = clamp((t - 4.6) / 0.4);
       parts.rest.forEach((n) => (n.style.opacity = show < 1 ? String(show) : ""));
-      portrait?.set(span(t, 4.09, 1.05), 1 - span(t, 4.04, 0.6));
+      portrait?.set(span(t, 4.09, 1.05), 1 - span(t, 4.04, 0.6), t > OPEN && t < END);
     };
     createPortrait(cv, PHOTO, MACHINE, () => gone)
       .then((p) => {

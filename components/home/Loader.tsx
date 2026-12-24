@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { END, OPEN, stage } from "@/lib/stage";
 import { currentTheme } from "@/lib/theme";
+import { flatWall } from "./flat";
 import { createScene, type Scene } from "./loader-scene";
 import s from "./Loader.module.css";
 
@@ -33,11 +34,14 @@ export function Loader() {
     let frames = 0;
     let touched = 0;
     let speed = 1;
-    let eased = false;
+    // Not on an iPhone or iPad (nothing else knows this property): Safari can lose a drawing when its canvas changes size.
+    let eased = CSS.supports("-webkit-touch-callout", "none");
     let wall = true;
+    let over = false;
     const touch = matchMedia("(pointer: coarse)").matches;
 
     const finish = () => {
+      over = true;
       cancelAnimationFrame(raf);
       delete html.dataset.intro;
       stage.set(END);
@@ -97,17 +101,29 @@ export function Loader() {
     } catch (e) {
       console.error(e); // the page opens without the intro
     }
-    if (scene) {
+    const begin = () => {
       stage.set(0);
-      scene.draw(0);
+      scene!.draw(0);
       root.current!.dataset.live = "true";
       stage.ready().then(() => {
         ready = true;
       });
       raf = requestAnimationFrame(tick);
-    } else queueMicrotask(finish);
+    };
+    if (scene) begin();
+    else if (touch)
+      flatWall(canvas.current!)
+        .catch(() => null)
+        .then((flat) => {
+          if (over) return;
+          scene = flat;
+          if (flat) begin();
+          else finish();
+        });
+    else queueMicrotask(finish);
 
     return () => {
+      over = true;
       cancelAnimationFrame(raf);
       events.forEach((n) => removeEventListener(n, skip));
       scene?.dispose();

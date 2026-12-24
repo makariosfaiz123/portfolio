@@ -1,4 +1,5 @@
 import { program, SCREEN } from "@/lib/gl";
+import { flatPortrait } from "./flat";
 
 /**
  * Two aligned pictures on one canvas. `burn` goes from 0 (the machine) to 1 (the photo);
@@ -18,7 +19,8 @@ c.rgb+=vec3(.55,.33,1.)*e*c.a*.95+vec3(.35,.3,.4)*pow(e,4.)*c.a;o=c;}`;
 const MW = 250;
 const MH = 228;
 
-export type Portrait = { set(burn: number, glow: number): void; dispose(): void };
+/** `again` draws even when nothing changed: Safari can miss a picture that was drawn before it came into view. */
+export type Portrait = { set(burn: number, glow: number, again?: boolean): void; dispose(): void };
 
 const load = async (src: string) => {
   const img = new Image();
@@ -31,7 +33,8 @@ export async function createPortrait(canvas: HTMLCanvasElement, photo: string, m
   const images = await Promise.all([load(photo), load(machine)]);
   if (cancelled()) return null;
   const gl = canvas.getContext("webgl2", { alpha: true, antialias: false });
-  if (!gl) return null;
+  // Without WebGL the plain photo is enough, unless the loader is about to open onto the machine.
+  if (!gl) return document.documentElement.dataset.intro ? flatPortrait(canvas, images[0], images[1]) : null;
   const { p, u } = program(gl, SCREEN, FRAG);
   gl.useProgram(p);
 
@@ -125,8 +128,8 @@ export async function createPortrait(canvas: HTMLCanvasElement, photo: string, m
   size();
 
   return {
-    set(b, g) {
-      if (b === burn && g === glow) return;
+    set(b, g, again) {
+      if (b === burn && g === glow && !again) return;
       burn = b;
       glow = g;
       draw();
